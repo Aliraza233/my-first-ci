@@ -1,0 +1,15 @@
+name: MY First CI
+
+on:
+  push:
+    branches:
+      -main
+
+job:
+  test:
+    run-on: unbuntu-latest
+
+uses: actions/checkout@v4
+
+run: cat index.html
+
