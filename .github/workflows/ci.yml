@@ -3,27 +3,27 @@ name: MY First CI
 on:
   push:
     branches:
-      -main
+      - main
 
-job:
+jobs:
   test:
-    run-on: unbuntu-latest
+    runs-on: ubuntu-latest
 
-    step:
+    steps:
       - name: Get repository code
-        uses: actions/checkoutv@4
+        uses: actions/checkout@v4
 
 
-      -name: check file
-       run: |
-         echo "checking html file"
+      - name: check file
+        run: |
+          echo "checking html file"
 
-         if [ -f index.html ]; then
-           echo "file exists!"
-         else
-           echo "file not fount!"
-           exit 1
-         fi
+          if [ -f index.html ]; then
+            echo "file exists!"
+          else
+            echo "file not fount!"
+            exit 1
+          fi
 
       - name: show file content
         run: cat index.html
