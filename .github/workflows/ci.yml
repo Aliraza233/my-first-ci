@@ -9,7 +9,25 @@ job:
   test:
     run-on: unbuntu-latest
 
-uses: actions/checkout@v4
+    step:
+      - name: Get repository code
+        uses: actions/checkoutv@4
 
-run: cat index.html
+
+      -name: check file
+       run: |
+         echo "checking html file"
+
+         if [ -f index.html ]; then
+           echo "file exists!"
+         else
+           echo "file not fount!"
+           exit 1
+         fi
+
+      - name: show file content
+        run: cat index.html
+
+      - name: CI complete
+        run: echo "my first ci pipeline successfull"
 
